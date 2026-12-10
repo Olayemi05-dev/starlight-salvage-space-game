@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Salvage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill"></div></div><span id="fuelNum">100</span></div>
+      <div class="meter"><span class="label">SALVAGE</span><span id="credits" class="big">0 cr</span></div>
+      <div class="meter"><span class="label">CHARTER</span><span id="clock" class="big">06:00</span></div>
+      <div class="meter"><span class="label">RELICS</span><span id="relics" class="big">0 / 2</span></div>
+      <div class="meter"><span class="label">TARGET</span><span class="big">1000 cr</span></div>
+    </div>
+    <div id="logPanel">
+      <div id="logTitle">SHIP'S LOG</div>
+      <ul id="log"></ul>
+    </div>
+    <div id="hint">W A S D / arrows — thrust &amp; steer &nbsp;·&nbsp; click space — set course &nbsp;·&nbsp; SPACE — scan &nbsp;·&nbsp; E — collect</div>
+    <div id="actions">
+      <button id="scanBtn" type="button">SCAN</button>
+      <button id="collectBtn" type="button" disabled>COLLECT</button>
+    </div>
+    <div id="toast" class="hidden"></div>
+    <div id="scanCard" class="hidden"></div>
+  </div>
+
+  <div id="titleScreen">
+    <div class="panel">
+      <div class="kicker">A SALVAGE-RUNNER'S CHARTER · SYSTEM KESTREL-9</div>
+      <h1>STARLIGHT<br>SALVAGE</h1>
+      <p class="story">The Kestrel-9 system went dark a century ago. Its planets still
+      hold the wrecks, caches and relics of the people who left — and your
+      charter pays by the credit. You have one skiff, one tank of fuel and
+      six minutes of charter time. Chart the system, scan what you find,
+      and bring home a fortune. Or drift home empty.</p>
+      <div class="columns">
+        <div>
+          <h2>HOW TO PLAY</h2>
+          <ul>
+            <li>Fly to a planet or wreck. Your scanner only works up close.</li>
+            <li><b>Scan</b> a site to learn what it hides — fuel, salvage, a relic, or a hazard.</li>
+            <li><b>Collect</b> what you scanned. Unscanned sites pay nothing.</li>
+            <li>Reach <b>1000 cr</b> before the charter clock runs out to win.</li>
+            <li>Run out of fuel and you drift. Run out of time and the charter closes.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>CONTROLS</h2>
+          <ul>
+            <li><b>W / ↑</b> thrust &nbsp; <b>A D / ← →</b> turn &nbsp; <b>S / ↓</b> brake</li>
+            <li><b>Click space</b> — set a course; the skiff flies itself there</li>
+            <li><b>Click a planet</b> — course straight to it</li>
+            <li><b>SPACE</b> — scan nearby site (costs 2 fuel)</li>
+            <li><b>E</b> — collect a scanned site</li>
+          </ul>
+          <h2>WHAT MAKES IT UNUSUAL</h2>
+          <ul>
+            <li>Nothing is labelled. Every site is a mystery until you spend fuel to scan it.</li>
+            <li>The richest finds orbit furthest out — the long haul costs the most fuel.</li>
+            <li>Hazard wrecks pay well and drink your tank. Decide before you dock.</li>
+          </ul>
+        </div>
+      </div>
+      <button id="launchBtn" type="button">LAUNCH THE SKIFF ▸</button>
+      <p class="foot">Original game · art, names and sounds made for this entry · plays offline</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="hidden">
+    <div class="panel">
+      <h1 id="endTitle">CHARTER COMPLETE</h1>
+      <p id="endText"></p>
+      <div id="endStats"></div>
+      <button id="againBtn" type="button">FLY AGAIN ▸</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
